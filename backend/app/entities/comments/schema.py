@@ -1,8 +1,11 @@
-from pydantic import BaseModel, ConfigDict
 from datetime import datetime
+
+from pydantic import BaseModel, ConfigDict
+
 
 class CommentCreate(BaseModel):
     text: str
+
 
 class CommentOut(BaseModel):
     id: int

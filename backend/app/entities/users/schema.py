@@ -1,12 +1,15 @@
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
-from typing import Optional
 from datetime import datetime
+from typing import Optional
+
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
+
 
 class UserCreate(BaseModel):
     name: str = Field(..., min_length=1)
     email: EmailStr
     phone: Optional[str] = None
     password: str = Field(..., min_length=6)
+
 
 class UserOut(BaseModel):
     id: int
@@ -16,6 +19,7 @@ class UserOut(BaseModel):
     created_at: Optional[datetime]
 
     model_config = ConfigDict(from_attributes=True)
+
 
 class Token(BaseModel):
     access_token: str
